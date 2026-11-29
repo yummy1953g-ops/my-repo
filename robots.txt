@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Serve the site as static files (see .nojekyll)
 Sitemap: https://yummy1953g-ops.github.io/my-repo/sitemap.xml

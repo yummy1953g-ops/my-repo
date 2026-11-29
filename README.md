@@ -1,86 +1,58 @@
-# GitHub SEO Guide — make your repositories discoverable
+# my-repo
 
-A practical guide to getting GitHub repositories found: in GitHub's own search, in Google, and in the places developers actually look. Covers repository names, descriptions, topics, README structure, social previews, GitHub Pages, and how to measure whether any of it worked.
+A zero-dependency GitHub Pages starter built with hand-written HTML5 and CSS — and the four-page **GitHub SEO guide** that explains how to make a repository like this one findable.
 
-This repository is also the worked example. Every technique documented here is applied to this project — the metadata, the topics, the README structure, the Pages site with `sitemap.xml` and `robots.txt`, and the social preview image.
+**Live site:** [yummy1953g-ops.github.io/my-repo](https://yummy1953g-ops.github.io/my-repo/) · **Guide:** [/docs/](https://yummy1953g-ops.github.io/my-repo/docs/)
 
-**[Read the guide](https://yummy1953g-ops.github.io/my-repo/)** · [Checklist](https://yummy1953g-ops.github.io/my-repo/docs/checklist.html) · [Metadata](https://yummy1953g-ops.github.io/my-repo/docs/metadata.html) · [Indexing & measurement](https://yummy1953g-ops.github.io/my-repo/docs/indexing.html)
+## What's here
 
----
-
-## What "GitHub SEO" actually means
-
-Nobody controls ranking. GitHub's search and Google's index are both driven by relevance signals and by authority signals, and the authority ones — stars, forks, backlinks, sustained activity — cannot be manufactured. What you *can* control is relevance: the words and structure that tell both engines what a repository is about, plus the technical hygiene that makes a page indexable at all.
-
-So this guide is deliberately split into two halves:
-
-| You control directly | You can only earn |
+| Path | What it is |
 | --- | --- |
-| Repository name | Stars and forks |
-| Description (used as the page's meta description) | Backlinks from other sites |
-| Topics (each one is an indexable topic page) | Mentions in issues, blog posts, newsletters |
-| README content and structure | Time in the index |
-| License, homepage URL | Domain authority (for Pages sites) |
-| Social preview image | — |
-| `sitemap.xml`, `robots.txt`, canonical URLs | — |
+| `index.html` | The starter homepage — semantic HTML5, skip link, JSON-LD `WebSite` |
+| `styles.css` | One stylesheet for the whole site, light and dark by `prefers-color-scheme` |
+| `docs/` | The GitHub SEO guide: overview, metadata, checklist, indexing |
+| `robots.txt`, `sitemap.xml` | Crawl directives and all five indexable URLs |
+| `assets/social-preview.png` | 1280×640 social preview, upload it in Settings → Social preview |
+| `profile/README.md` | Profile README, staged for the `yummy1953g-ops/yummy1953g-ops` repo |
+| `PROJECT.md` | One-page project brief: purpose, audience, stack, status |
 
-The left column is a day of work. The right column is months. Anyone promising you the right column on demand is selling something.
+## The guide
 
-## The short version
+- **[Overview](docs/index.html)** — what "GitHub SEO" actually means, and what you can only earn
+- **[Names, descriptions and topics](docs/metadata.html)** — the three fields GitHub search weighs most, with before/after examples
+- **[Checklist](docs/checklist.html)** — twelve changes in order of impact
+- **[Pages, indexing and measurement](docs/indexing.html)** — sitemaps, canonicals, Search Console, honest expectations
 
-If you only do five things:
+## Features
 
-1. **Write a description that names the problem, not the vibe.** `"Zero-dependency CLI that converts CSV to JSON"` beats `"A cool tool I made"`. GitHub uses this text as the page's `og:description`, so it is literally your search snippet.
-2. **Add topics.** They are not decoration — each topic (`csv`, `cli`, `data-conversion`) has its own browsable, indexable page on GitHub, and they are among the strongest relevance signals you control.
-3. **Make your README's first paragraph a summary.** Search engines and GitHub both weight the opening text. Lead with what it does and who it's for, not a banner image or a table of contents.
-4. **Ship a GitHub Pages site if you want Google traffic.** A README is indexed, but a real page with a title, canonical URL, `sitemap.xml` and structured data gives you control over the snippet and opens up queries GitHub itself won't rank for.
-5. **Don't keyword-stuff.** Repeated keyword blocks read as spam to both GitHub's abuse systems and Google's ranking. Every technique here is about describing the project accurately — that is also what ranks.
+- Semantic HTML5 structure
+- Responsive, accessible CSS, keyboard accessible, skip link
+- Automatic dark mode via `prefers-color-scheme`
+- No frameworks, no build step, no JavaScript
+- Search metadata, Open Graph, Twitter cards and JSON-LD structured data
+- GitHub Pages compatible with Jekyll disabled (`.nojekyll`)
+- MIT licensed
 
-## Repository layout
+## Preview locally
 
-```
-.
-├── index.html            # Landing page served by GitHub Pages
-├── docs/                 # In-depth guide pages (also the site's inner pages)
-│   ├── checklist.html
-│   ├── metadata.html
-│   └── indexing.html
-├── robots.txt            # Crawl directives + sitemap pointer
-├── sitemap.xml           # All indexable URLs
-├── assets/
-│   └── social-preview.png
-├── profile/README.md     # Profile README, to be copied to the <user>/<user> repo
-└── CONTRIBUTING.md
+```bash
+python3 -m http.server 8000
 ```
 
-## Quick checklist
+Visit `http://localhost:8000`.
 
-- [ ] Repository name contains a real search term
-- [ ] Description is one sentence, specific, and under ~160 characters
-- [ ] 5–15 topics, all genuinely relevant
-- [ ] README first paragraph summarizes the project
-- [ ] README has an H1, sensible H2s, and descriptive link text
-- [ ] License present (affects trust and reuse)
-- [ ] Homepage URL points at the live site
-- [ ] Social preview image set (1280×640)
-- [ ] Pages site has unique `<title>`, meta description, and canonical URL
-- [ ] `sitemap.xml` lists every page and is referenced in `robots.txt`
-- [ ] Site submitted to Google Search Console
-- [ ] Outbound links to the site from where your audience already is
+## Deploy
 
-Full version: [docs/checklist.html](docs/checklist.html).
+Push to the `main` branch. In repository settings, enable **Pages** and select **Deploy from a branch** → `main` → `/ (root)`.
 
-## Honest expectations
+## A note on rankings
 
-- **Indexing is not instant.** A new site can take days to weeks to appear; a new repo's ranking for a competitive term may take months or never happen.
-- **You will not rank for terms you didn't describe.** Target specific phrases your audience searches, not broad ones like "AI" or "tools".
-- **Stars compound; nothing else does quite as much.** The best "SEO" for a repository is being genuinely useful to a specific group of people.
-- **There is no setting anywhere that guarantees a ranking.** Not in GitHub, not in Search Console, not in any service.
+Nothing here guarantees a search position. The site applies every relevance signal a maintainer controls — names, descriptions, topics, structured content, sitemap — because those are the parts that can be done properly. Authority signals (stars, backlinks, time) cannot be manufactured [and are what actually decide competitive rankings](docs/indexing.html).
 
 ## Contributing
 
-Corrections and additions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT License](LICENSE).
