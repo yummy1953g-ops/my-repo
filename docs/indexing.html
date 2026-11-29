@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Pages, indexing and measurement: GitHub SEO</title>
+<meta name="description" content="Publish a GitHub Pages site Google indexes: sitemap.xml, robots.txt, canonical URLs, structured data, Search Console, and honest measurement.">
+<link rel="canonical" href="https://yummy1953g-ops.github.io/my-repo/docs/indexing.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitHub SEO Guide">
+<meta property="og:title" content="GitHub Pages, indexing and measurement: GitHub SEO">
+<meta property="og:description" content="Sitemaps, robots.txt, canonicals, Search Console and honest measurement for GitHub Pages sites.">
+<meta property="og:url" content="https://yummy1953g-ops.github.io/my-repo/docs/indexing.html">
+<meta property="og:image" content="https://yummy1953g-ops.github.io/my-repo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap site-bar">
+    <a class="brand" href="index.html">GitHub SEO Guide</a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="metadata.html">Metadata</a>
+      <a href="indexing.html" aria-current="page">Indexing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">GitHub SEO Guide</a> › Indexing</p>
+  <h1>GitHub Pages, indexing and measurement</h1>
+  <p class="lede">A README is indexed, but it is not a page you control. A Pages site gives you a title, a canonical URL, a sitemap and structured data — the things a search engine needs to index you deliberately rather than incidentally.</p>
+
+  <h2>Why publish a site at all</h2>
+  <p>GitHub renders your README inside a page titled <code>owner/repo: description</code>. You cannot change that title, you cannot add structured data, and the page carries a great deal of GitHub's own chrome. A Pages site is plain HTML you own: your title, your headings, your canonical URL, your `robots.txt`.</p>
+  <p>It also reaches queries GitHub will never rank for — people search "how to make a github repo discoverable", not "github.com/yummy1953g-ops/my-repo".</p>
+
+  <h2>Turning it on</h2>
+  <ol>
+    <li>Push your site to the repository (root, or a <code>/docs</code> folder).</li>
+    <li>Settings → Pages → set Source to the branch and folder.</li>
+    <li>Wait for the build, then confirm the site loads over <code>https</code>.</li>
+    <li>Add a custom domain later if you want — it always beats the <code>*.github.io</code> URL for authority, but it is not required to start.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Add an empty <code>.nojekyll</code> file</strong> at the site root. Without it, GitHub runs Jekyll over your files; with it, your HTML is served exactly as written. If you are hand-writing pages with meta tags, you want the second behaviour.
+  </div>
+
+  <h2>The four files that make a site indexable</h2>
+
+  <h3><code>sitemap.xml</code></h3>
+  <p>Lists every URL you want indexed, with absolute URLs. Reference it from <code>robots.txt</code> so crawlers find it without guessing.</p>
+  <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.github.io/repo/&lt;/loc&gt;
+    &lt;lastmod&gt;2026-11-29&lt;/lastmod&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+
+  <h3><code>robots.txt</code></h3>
+  <pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://example.github.io/repo/sitemap.xml</code></pre>
+  <p>Keep it permissive unless you have a reason. Blocking a page you wanted indexed is the most common self-inflicted SEO failure there is.</p>
+
+  <h3>Canonical URLs</h3>
+  <p>One absolute <code>&lt;link rel="canonical"&gt;</code> per page, pointing at the version you want ranked. This is how you avoid <code>/index.html</code>, <code>/</code> and any custom domain splitting credit between themselves.</p>
+
+  <h3>Unique titles and descriptions</h3>
+  <p>Every page gets its own. A site where all pages share one description effectively has no descriptions. Practical shape: <em>Page topic: Site name</em>, and 120–155 characters of honest summary.</p>
+
+  <h2>Structured data</h2>
+  <p>JSON-LD in the page <code>&lt;head&gt;</code> describes the page in terms a machine understands: <code>Article</code>, <code>FAQPage</code>, <code>BreadcrumbList</code>, <code>SoftwareApplication</code>. It does not boost rankings by itself, but it makes the page eligible for richer result presentation and removes ambiguity about what the content is.</p>
+
+  <h2>Submitting to search engines</h2>
+  <ul>
+    <li><strong>Google Search Console</strong> — verify with a DNS TXT record or an HTML file, then submit <code>sitemap.xml</code> and request indexing of the homepage.</li>
+    <li><strong>Bing Webmaster Tools</strong> — worth doing separately; Bing's data feeds several assistants and Copilot-style surfaces.</li>
+    <li><strong>IndexNow</strong> — lets you ping Bing and others when pages change, once you have a key file hosted.</li>
+  </ul>
+
+  <h2>Measuring, honestly</h2>
+  <table>
+    <thead><tr><th>Signal</th><th>Where to look</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Pages indexed</td><td>Search Console → Pages</td><td>Whether Google accepted the pages at all. This is the gate.</td></tr>
+      <tr><td>Impressions</td><td>Search Console → Performance</td><td>You appear in results. Rising impressions with flat clicks means weak titles.</td></tr>
+      <tr><td>Queries</td><td>Search Console → Performance</td><td>The literal phrases you rank for. This is the most useful screen in the tool.</td></tr>
+      <tr><td>Referrals and views</td><td>GitHub → Insights → Traffic</td><td>Which repositories and search terms bring people in, from within GitHub.</td></tr>
+    </tbody>
+  </table>
+
+  <p>Expect silence for the first week or two. New domains and new GitHub Pages sites both start with no history, and impressions build as pages accumulate links and evidence of quality.</p>
+
+  <div class="note">
+    <strong>What none of this does:</strong> it does not guarantee a ranking, a position, or traffic. Those depend on competition, backlinks and time. Any service offering a guaranteed position is selling you a lie or a penalty.
+  </div>
+
+  <p>Back to <a href="checklist.html">the checklist</a>.</p>
+
+  <footer>
+    <p><a href="../">Site home</a> · Licensed <a href="https://github.com/yummy1953g-ops/my-repo/blob/main/LICENSE">MIT</a> · <a href="https://github.com/yummy1953g-ops/my-repo">Source on GitHub</a></p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Article","headline":"GitHub Pages, indexing and measurement","description":"How to publish a GitHub Pages site that search engines index, and how to measure the result honestly.","inLanguage":"en","url":"https://yummy1953g-ops.github.io/my-repo/docs/indexing.html","isPartOf":{"@type":"WebSite","name":"GitHub SEO Guide","url":"https://yummy1953g-ops.github.io/my-repo/"}},
+ {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"GitHub SEO Guide","item":"https://yummy1953g-ops.github.io/my-repo/"},
+   {"@type":"ListItem","position":2,"name":"Indexing","item":"https://yummy1953g-ops.github.io/my-repo/docs/indexing.html"}]}]}
+</script>
+</body>
+</html>

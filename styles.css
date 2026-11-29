@@ -23,11 +23,11 @@ body {
   top: -100%;
   z-index: 10;
   padding: .75rem 1rem;
-  color: #fff;
+  color: var(--background);
   background: var(--foreground);
 }
 .skip-link:focus { top: 1rem; }
-.container { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
+.container, .wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
 header, main, footer { padding-block: 2rem; }
 header { border-bottom: 1px solid var(--border); }
 h1, h2 { line-height: 1.2; }
@@ -41,12 +41,77 @@ h2 { margin-top: 2rem; }
   border-radius: .75rem;
   background: var(--surface);
 }
-code { padding: .1em .3em; border-radius: .25rem; background: color-mix(in srgb, var(--border) 45%, transparent); }
+code {
+  padding: .1em .3em;
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--border) 45%, transparent);
+}
 pre { overflow-x: auto; }
 pre code { display: block; padding: 1rem; }
 ul { padding-inline-start: 1.25rem; }
 footer { border-top: 1px solid var(--border); color: var(--muted); }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+/* ---- Shared typography for inner guide pages ---- */
+a { color: var(--primary); }
+a:hover { text-decoration-thickness: 2px; }
+p { margin: 0 0 1rem; }
+ol { padding-inline-start: 1.4rem; }
+li { margin-bottom: .45rem; }
+.wrap h1 { font-size: clamp(1.85rem, 4.5vw, 2.25rem); letter-spacing: -.01em; margin-block: 0 .85rem; }
+.wrap h2 { font-size: 1.4rem; margin-top: 2.25rem; margin-bottom: .75rem; }
+.wrap h3 { font-size: 1.08rem; margin-top: 1.6rem; margin-bottom: .35rem; }
+.lede { margin-bottom: 1.5rem; }
+
+/* ---- Components ---- */
+nav a { margin-inline-start: 1.1rem; font-size: .9rem; text-decoration: none; color: var(--muted); }
+nav a:hover, nav a[aria-current] { color: var(--primary); text-decoration: underline; }
+.brand { font-weight: 700; text-decoration: none; color: var(--foreground); }
+.site-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: .95rem; }
+th, td { text-align: left; padding: .55rem .75rem; border: 1px solid var(--border); vertical-align: top; }
+th { background: color-mix(in srgb, var(--border) 30%, transparent); }
+
+.note {
+  border-left: 3px solid var(--primary);
+  background: color-mix(in srgb, var(--border) 22%, transparent);
+  padding: .9rem 1.1rem;
+  border-radius: 0 .5rem .5rem 0;
+  margin: 0 0 1.25rem;
+}
+
+.crumb { font-size: .875rem; color: var(--muted); margin-block: 0 1rem; }
+
+.card-link {
+  display: block;
+  margin-block: 0 .9rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.card-link:hover { border-color: var(--primary); }
+.card-link strong { display: block; margin-bottom: .2rem; color: var(--primary); }
+.card-link span { color: var(--muted); font-size: .95rem; }
+
+.pri {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  padding: .05rem .5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-inline-end: .35rem;
+  vertical-align: 1px;
+}
+.pri.hi { border-color: var(--primary); color: var(--primary); }
+.pri.mid { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); color: color-mix(in srgb, var(--primary) 70%, var(--foreground)); }
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0f172a;
