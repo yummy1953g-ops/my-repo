@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repository names, descriptions and topics: GitHub SEO</title>
+<meta name="description" content="How to name a GitHub repository, write a description that works as your search snippet, and choose topics that put you on GitHub's indexable topic pages. With before and after examples.">
+<link rel="canonical" href="https://yummy1953g-ops.github.io/my-repo/docs/metadata.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitHub SEO Guide">
+<meta property="og:title" content="Repository names, descriptions and topics: GitHub SEO">
+<meta property="og:description" content="The three metadata fields GitHub search weighs most, with before and after examples.">
+<meta property="og:url" content="https://yummy1953g-ops.github.io/my-repo/docs/metadata.html">
+<meta property="og:image" content="https://yummy1953g-ops.github.io/my-repo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--fg:#1b1f23;--muted:#57606a;--line:#d0d7de;--bg:#fff;--accent:#0969da;--soft:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+header.site a.brand{font-weight:700;text-decoration:none;color:var(--fg)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+h1{font-size:2rem;line-height:1.25;letter-spacing:-.02em;margin:40px 0 14px}
+h2{font-size:1.35rem;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:26px 0 8px}
+p{margin:0 0 16px}
+.lede{font-size:1.12rem;color:var(--muted);margin-bottom:26px}
+a{color:var(--accent)}
+ol,ul{margin:0 0 18px;padding-left:22px}
+li{margin-bottom:8px}
+code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:.1em .35em;font-size:.9em}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto}
+pre code{background:none;border:0;padding:0}
+table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.note{border-left:3px solid var(--accent);background:var(--soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:0 0 20px}
+.crumb{font-size:14px;color:var(--muted);margin-top:26px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">GitHub SEO Guide</a>
+    <nav>
+      <a href="../">Overview</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="metadata.html" aria-current="page">Metadata</a>
+      <a href="indexing.html">Indexing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../">GitHub SEO Guide</a> › Metadata</p>
+  <h1>Repository names, descriptions and topics</h1>
+  <p class="lede">These three fields are the strongest relevance signals you control. They are also the ones most people fill in by habit rather than intent.</p>
+
+  <h2>1. The repository name</h2>
+  <p>The name appears in the page title, in GitHub search results, in every URL, and in every link anyone ever shares. It carries more weight than anything else in this guide.</p>
+
+  <p>Rules that hold up in practice:</p>
+  <ul>
+    <li><strong>Be literal.</strong> <code>csv-to-json</code> tells both engines and humans what it does. <code>ProjectNova</code> tells nobody anything and will never be searched for.</li>
+    <li><strong>Put the category word in the name</strong> when it's natural: <code>-cli</code>, <code>-parser</code>, <code>-checklist</code>, <code>-template</code>. People search categories.</li>
+    <li><strong>Separate words with hyphens</strong> — the URL is more readable and the words remain separable.</li>
+    <li><strong>Avoid abbreviations only you know.</strong> If you must have a brand name, pair it with a descriptive suffix: <code>nova-csv-parser</code>.</li>
+    <li><strong>Renaming later is survivable</strong> — GitHub redirects the old URL — but you lose accumulated links' exact-match value, so get it roughly right up front.</li>
+  </ul>
+
+  <div class="note">
+    The repository holding this guide is named <code>my-repo</code>. That is a live demonstration of the mistake this section is about: it contains no searchable term, so nothing about it signals <em>GitHub SEO</em> to either engine. The single highest-impact change available to it is a rename.
+  </div>
+
+  <h2>2. The description</h2>
+  <p>GitHub uses the description as the repository page's <code>og:description</code> and as the snippet in search results. It is one sentence doing three jobs at once: telling a human what the project is, telling GitHub's search what to match, and telling Google what the page is about.</p>
+
+  <table>
+    <thead><tr><th>Weak</th><th>Why</th><th>Better</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>A cool tool I made</code></td>
+        <td>No noun, no problem, no search term.</td>
+        <td><code>Zero-dependency CLI that converts CSV files to JSON, with streaming for large files.</code></td>
+      </tr>
+      <tr>
+        <td><code>Best AI ML blockchain app 🚀🚀</code></td>
+        <td>Keyword pile with no claim. Reads as spam.</td>
+        <td><code>Self-hosted bookmark manager with full-text search and a read-only API.</code></td>
+      </tr>
+      <tr>
+        <td><code>My notes</code></td>
+        <td>Could be anything.</td>
+        <td><code>Checklist for making GitHub repositories discoverable in GitHub search and Google.</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Keep it under roughly 160 characters so it survives truncation, lead with the noun phrase, and end with the differentiator. No exclamation marks, no emoji runs, no keyword lists.</p>
+
+  <h2>3. Topics</h2>
+  <p>Topics are the closest thing GitHub has to categories. Each topic has its own page — <code>github.com/topics/csv-parser</code> and so on — listing every repository tagged with it, and those pages are both browsable by humans and indexed. Tagging correctly creates a discovery path that does not depend on matching your README text.</p>
+
+  <ul>
+    <li><strong>Use 5–15 topics.</strong> Fewer misses categories; more dilutes the signal and starts to look automatic.</li>
+    <li><strong>Prefer existing topics.</strong> If <code>github-pages</code> already has thousands of repositories, use it rather than inventing <code>gh-pages-site</code>, which has no audience.</li>
+    <li><strong>Lowercase, hyphen-separated</strong> — <code>static-site</code>, not <code>Static Site</code>.</li>
+    <li><strong>Tag the technology, the category, and the audience:</strong> <code>python</code>, <code>csv</code>, <code>cli</code>, <code>data-conversion</code>.</li>
+    <li><strong>Never tag a language or framework the project doesn't use.</strong> It gets you impressions you cannot convert and it is trivially detected.</li>
+  </ul>
+
+  <p>You can set topics in the repository's About panel, or in bulk via the API:</p>
+  <pre><code>gh api -X PUT repos/OWNER/REPO/topics \
+  -f names[]=github-seo \
+  -f names[]=github-pages \
+  -f names[]=seo \
+  -f names[]=documentation \
+  -f names[]=discoverability</code></pre>
+
+  <h2>4. The fields people forget</h2>
+  <ul>
+    <li><strong>Homepage URL.</strong> Point it at the live site. It appears in the About panel and gives Google a link path between the repository and the site.</li>
+    <li><strong>License.</strong> Its absence is a visible trust signal to humans and blocks reuse. Detected licenses also appear in GitHub search filters.</li>
+    <li><strong>Social preview image.</strong> 1280×640, set in Settings → Social preview. It controls how your repository looks when shared on every social platform and in chat apps, which drives click-through far more than most people assume. Note that it must be uploaded through the web UI — there is no API for it.</li>
+    <li><strong>README opening paragraph.</strong> Lead with a one-sentence summary before any badge or banner. Both search engines and skimming humans weight it heavily.</li>
+  </ul>
+
+  <p>Next: <a href="checklist.html">the complete checklist</a>, or <a href="indexing.html">pages and indexing</a>.</p>
+
+  <footer>
+    <p>Licensed <a href="https://github.com/yummy1953g-ops/my-repo/blob/main/LICENSE">MIT</a> · <a href="https://github.com/yummy1953g-ops/my-repo">Source on GitHub</a></p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Article","headline":"Repository names, descriptions and topics","description":"How to name a GitHub repository, write a description that works as a search snippet, and choose topics that create discovery paths.","inLanguage":"en","url":"https://yummy1953g-ops.github.io/my-repo/docs/metadata.html","isPartOf":{"@type":"WebSite","name":"GitHub SEO Guide","url":"https://yummy1953g-ops.github.io/my-repo/"}},
+ {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"GitHub SEO Guide","item":"https://yummy1953g-ops.github.io/my-repo/"},
+   {"@type":"ListItem","position":2,"name":"Metadata","item":"https://yummy1953g-ops.github.io/my-repo/docs/metadata.html"}]}]}
+</script>
+</body>
+</html>

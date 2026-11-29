@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub SEO checklist: every change that moves relevance</title>
+<meta name="description" content="A complete, ordered GitHub SEO checklist: repository name, description, topics, README structure, license, social preview, GitHub Pages, sitemap, robots.txt and Search Console submission.">
+<link rel="canonical" href="https://yummy1953g-ops.github.io/my-repo/docs/checklist.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitHub SEO Guide">
+<meta property="og:title" content="GitHub SEO checklist: every change that moves relevance">
+<meta property="og:description" content="Everything you can change today to make a repository easier to find, ordered by impact.">
+<meta property="og:url" content="https://yummy1953g-ops.github.io/my-repo/docs/checklist.html">
+<meta property="og:image" content="https://yummy1953g-ops.github.io/my-repo/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--fg:#1b1f23;--muted:#57606a;--line:#d0d7de;--bg:#fff;--accent:#0969da;--soft:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+header.site a.brand{font-weight:700;text-decoration:none;color:var(--fg)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+h1{font-size:2rem;line-height:1.25;letter-spacing:-.02em;margin:40px 0 14px}
+h2{font-size:1.35rem;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:26px 0 8px}
+p{margin:0 0 16px}
+.lede{font-size:1.12rem;color:var(--muted);margin-bottom:26px}
+a{color:var(--accent)}
+ul{margin:0 0 18px;padding-left:22px}
+li{margin-bottom:9px}
+code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:.1em .35em;font-size:.9em}
+.note{border-left:3px solid var(--accent);background:var(--soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:0 0 20px}
+.crumb{font-size:14px;color:var(--muted);margin-top:26px}
+.pri{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--muted);margin-right:6px;vertical-align:1px}
+.pri.hi{background:#dafbe1;border-color:#aceebb;color:#116329}
+.pri.mid{background:#fff8c5;border-color:#f2e08b;color:#7d4e00}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../">GitHub SEO Guide</a>
+    <nav>
+      <a href="../">Overview</a>
+      <a href="checklist.html" aria-current="page">Checklist</a>
+      <a href="metadata.html">Metadata</a>
+      <a href="indexing.html">Indexing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../">GitHub SEO Guide</a> › Checklist</p>
+  <h1>The GitHub SEO checklist</h1>
+  <p class="lede">Everything you can change today, in order of impact. Most repositories can complete the high-priority items in under an hour.</p>
+
+  <h2>High impact: do these first</h2>
+
+  <h3><span class="pri hi">1</span>Name the repository after the problem it solves</h3>
+  <ul>
+    <li>Contains the category word someone would search: <code>parser</code>, <code>cli</code>, <code>template</code>, <code>checklist</code>.</li>
+    <li>Hyphen-separated, lowercase, no in-jokes.</li>
+  </ul>
+
+  <h3><span class="pri hi">2</span>Write the description as your search snippet</h3>
+  <ul>
+    <li>One sentence, under ~160 characters.</li>
+    <li>Starts with what it is, ends with what makes it different.</li>
+    <li>No emoji runs, no keyword lists, no exclamation marks.</li>
+    <li>Set it via <code>gh repo edit --description "…"</code>.</li>
+  </ul>
+
+  <h3><span class="pri hi">3</span>Add 5–15 relevant topics</h3>
+  <ul>
+    <li>Technology, category, and audience terms.</li>
+    <li>Only topics that are true of the project.</li>
+    <li>Prefer topics that already have an audience page.</li>
+  </ul>
+
+  <h3><span class="pri hi">4</span>Lead the README with a real summary</h3>
+  <ul>
+    <li>First paragraph says what it does and who it's for.</li>
+    <li>Badges and banner images come after that paragraph, not before.</li>
+    <li>Descriptive link text — “installation guide”, not “click here”.</li>
+    <li>One H1, a sensible H2 outline, and a link to the live site.</li>
+  </ul>
+
+  <h2>Medium impact: an hour's work</h2>
+
+  <h3><span class="pri mid">5</span>Add a license</h3>
+  <ul>
+    <li>Any OSI license beats none. MIT or Apache-2.0 for most projects.</li>
+  </ul>
+
+  <h3><span class="pri mid">6</span>Set the homepage URL</h3>
+  <ul>
+    <li>Point it at the Pages site, not at a dead placeholder.</li>
+  </ul>
+
+  <h3><span class="pri mid">7</span>Upload a social preview image</h3>
+  <ul>
+    <li>1280×640 PNG or JPG, under 1 MB.</li>
+    <li>Legible at thumbnail size: short project name, one line of what it does.</li>
+    <li>Must be uploaded in the web UI; the API does not expose it.</li>
+  </ul>
+
+  <h3><span class="pri mid">8</span>Publish a GitHub Pages site with deliberate meta tags</h3>
+  <ul>
+    <li>Unique <code>&lt;title&gt;</code> and <code>meta description</code> per page — never the same description on every page.</li>
+    <li>Absolute canonical URL on every page.</li>
+    <li>Open Graph and Twitter card tags so shared links look intentional.</li>
+    <li>Structured data (<code>JSON-LD</code>) matching what the page actually is.</li>
+  </ul>
+
+  <h3><span class="pri mid">9</span>Ship <code>sitemap.xml</code> and <code>robots.txt</code></h3>
+  <ul>
+    <li>Every indexable URL in the sitemap, with absolute <code>https</code> URLs.</li>
+    <li>Reference the sitemap from <code>robots.txt</code>.</li>
+    <li>Don't block crawling of pages you want indexed.</li>
+  </ul>
+
+  <h2>Lower impact, but cheap</h2>
+
+  <h3><span class="pri">10</span>Submit to Google Search Console and Bing Webmaster Tools</h3>
+  <ul>
+    <li>Verify ownership (DNS TXT or an HTML file), then submit the sitemap.</li>
+    <li>Bing's tools feed several AI assistants; worth the five minutes.</li>
+  </ul>
+
+  <h3><span class="pri">11</span>Write a <code>CONTRIBUTING.md</code> and issue templates</h3>
+  <ul>
+    <li>Signals a maintained project and lowers the cost of the first contribution.</li>
+  </ul>
+
+  <h3><span class="pri">12</span>Link the repository from where your audience already is</h3>
+  <ul>
+    <li>Relevant answers, your own site, a newsletter, a package registry listing.</li>
+    <li>Unsolicited link-dropping is spam and gets removed; be useful first.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Do not:</strong> buy stars, use star-exchange services, stuff keywords into the README, hide white-on-white text, or create dozens of thin repositories targeting adjacent keywords. All of it is detectable, all of it is against GitHub's terms, and demotion or account action is a worse outcome than ranking slowly.
+  </div>
+
+  <p>Next: <a href="indexing.html">GitHub Pages, indexing and measurement</a>.</p>
+
+  <footer>
+    <p>Licensed <a href="https://github.com/yummy1953g-ops/my-repo/blob/main/LICENSE">MIT</a> · <a href="https://github.com/yummy1953g-ops/my-repo">Source on GitHub</a></p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Article","headline":"The GitHub SEO checklist","description":"A complete, ordered checklist of changes that improve repository relevance in GitHub search and on Google.","inLanguage":"en","url":"https://yummy1953g-ops.github.io/my-repo/docs/checklist.html","isPartOf":{"@type":"WebSite","name":"GitHub SEO Guide","url":"https://yummy1953g-ops.github.io/my-repo/"}},
+ {"@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"GitHub SEO Guide","item":"https://yummy1953g-ops.github.io/my-repo/"},
+   {"@type":"ListItem","position":2,"name":"Checklist","item":"https://yummy1953g-ops.github.io/my-repo/docs/checklist.html"}]}]}
+</script>
+</body>
+</html>
